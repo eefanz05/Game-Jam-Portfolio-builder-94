@@ -1,9 +1,32 @@
+using Unity.VisualScripting;
 using UnityEngine;
-
 public class breakAndRepair : MonoBehaviour
 {
-   [SerializeField] bool inRange = false;
-   [SerializeField] bool Fixed = false;
+   [SerializeField] private bool inRange = false;
+   [SerializeField] private bool Fixed = false;
+    [SerializeField] private Sprite[] fixableSprites;
+    Sprite newSprite;
+    int gearsMin = 0;
+    int boltsMin = 0;
+    int nutsMin = 0;
+    int gearsMax = 2;
+    int boltsMax = 2;
+    int nutsMax = 2;
+    int reqGears;
+    int reqBolts;
+    int reqNuts;
+    int gears;
+    int bolts;
+    int nuts;
+   [SerializeField] private gameController gameControllerScript;
+    private GameObject Gamecontroller;
+
+
+    float timeToBreakMax =50;
+    float timeToBreakMin = 10;
+    [SerializeField] private float timetoBreak;
+    private bool sentFixPing = false;
+    private bool sentPing= false;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.tag == "Player")
@@ -22,19 +45,65 @@ public class breakAndRepair : MonoBehaviour
     }
     private void Update()
     {
-        if (inRange && Input.GetKeyDown(KeyCode.F))
+        nuts = gameControllerScript.bolts;
+        bolts = gameControllerScript.bolts;
+        gears = gameControllerScript.gears;
+        gameObject.GetComponent<SpriteRenderer>().sprite = newSprite;
+        if(timetoBreak == 0)
+        {
+            timetoBreak = Random.Range(timeToBreakMin, timeToBreakMax);
+        }
+        
+        
+        if (Gamecontroller == null)
+        {
+            Gamecontroller = GameObject.FindGameObjectWithTag("GameController");
+        }
+        if(gameControllerScript == null)
+        {
+            gameControllerScript = GameObject.FindGameObjectWithTag("GameController").GetComponent<gameController>();
+        }
+        if (inRange && Input.GetKeyDown(KeyCode.F)&& nuts>=reqNuts && bolts>=reqBolts && gears>=reqGears)
         {
 
             if (Fixed)
             {
                 Debug.Log("NotBroken");
-
+                
             }
-            else 
-            { 
+            else
+            {
+                gameControllerScript.removeBolt(reqBolts);
+                gameControllerScript.removeGear(reqGears);
+                gameControllerScript.removeNut(reqNuts);
                 Fixed = true;
                 Debug.Log("YouFixedTheObject");
+                sentPing = false; 
             }
         }
+        if (!Fixed && !sentPing)
+        {
+            gameControllerScript.Broken();
+            sentPing = true;
+        }
+        if (Fixed && !sentFixPing )
+        {
+            newSprite = fixableSprites[1];
+            
+            timetoBreak = Random.Range(timeToBreakMin, timeToBreakMax);
+            sentFixPing = true;
+            gameControllerScript.Fixed();
+            Invoke("objectWillBreak", timetoBreak);
+        }
+        
+    }
+    public void objectWillBreak()
+    {
+        reqBolts = Random.Range(boltsMin,boltsMax);
+        reqGears = Random.Range(gearsMin,gearsMax);
+        reqNuts = Random.Range(nutsMin,nutsMax);
+        newSprite = fixableSprites[0];
+        Fixed = false;
+        sentFixPing = false;
     }
 }
