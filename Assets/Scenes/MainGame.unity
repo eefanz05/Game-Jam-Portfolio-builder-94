@@ -707,6 +707,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 77076727}
     m_Modifications:
+    - target: {fileID: 1466086046915999581, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2453735309675942450, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: m_Name
       value: storage Box
@@ -758,6 +762,14 @@ PrefabInstance:
     - target: {fileID: 6969415271902963830, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: Bolts
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969415271902963830, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: timeToSearch
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8674731715796565673, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1744,6 +1756,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 77076727}
     m_Modifications:
+    - target: {fileID: 1466086046915999581, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2453735309675942450, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: m_Name
       value: storage Box (1)
@@ -1795,6 +1811,14 @@ PrefabInstance:
     - target: {fileID: 6969415271902963830, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: Gears
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969415271902963830, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: timeToSearch
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8674731715796565673, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3035,6 +3059,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 77076727}
     m_Modifications:
+    - target: {fileID: 1466086046915999581, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2453735309675942450, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: m_Name
       value: storage Box
@@ -3077,6 +3105,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4414444951897139720, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969415271902963830, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: timeToSearch
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8674731715796565673, guid: add84ba2b9a557f4889eea1942c6df06, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

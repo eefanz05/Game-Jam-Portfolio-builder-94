@@ -1,11 +1,13 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using TMPro;
 public class breakAndRepair : MonoBehaviour
 {
    [SerializeField] private bool inRange = false;
    [SerializeField] private bool Fixed = false;
     [SerializeField] private Sprite[] fixableSprites;
     Sprite newSprite;
+    [SerializeField] private TMP_Text repReqTXT;
     int gearsMin = 0;
     int boltsMin = 0;
     int nutsMin = 0;
@@ -45,6 +47,54 @@ public class breakAndRepair : MonoBehaviour
     }
     private void Update()
     {
+        if (reqBolts > 0 && reqNuts > 0 && reqGears > 0)
+        {
+            repReqTXT.text = (" Bolts: " + reqBolts + " Nuts: " + reqNuts + " Gears: " + reqGears);
+        }
+        if (reqBolts == 0 && reqNuts > 0 && reqGears > 0)
+        {
+            repReqTXT.text = (" Nuts: " + reqNuts + " Gears: " + reqGears);
+
+        }
+        if (reqBolts == 0 && reqNuts == 0 && reqGears > 0)
+        {
+            repReqTXT.text = (" Gears: " + reqGears);
+        }
+        if (reqBolts == 0 && reqNuts == 0 && reqGears == 0)
+        {
+            repReqTXT.text = ("Free");
+        }
+        if (reqBolts > 0 && reqNuts == 0 && reqGears > 0)
+        {
+            repReqTXT.text = (" Bolts: " + reqBolts + " Gears: " + reqGears);
+        }
+        if (reqBolts > 0 && reqNuts > 0 && reqGears == 0)
+        {
+            repReqTXT.text = (" Bolts: " + reqBolts + " Nuts: " + reqNuts);
+        }
+        if (reqBolts > 0 && reqNuts == 0 && reqGears == 0)
+        {
+            repReqTXT.text = (" Bolts: " + reqBolts);
+        }
+        if (reqBolts == 0 && reqNuts > 0 && reqGears == 0)
+        {
+            repReqTXT.text = (" Nuts: " + reqNuts);
+        }
+        if (!Fixed)
+        {
+                    
+              
+            
+           repReqTXT.gameObject.SetActive(true);
+               
+
+
+
+        }
+        if (Fixed)
+        {
+            repReqTXT.gameObject.SetActive(false);
+        }
         nuts = gameControllerScript.bolts;
         bolts = gameControllerScript.bolts;
         gears = gameControllerScript.gears;
@@ -70,6 +120,7 @@ public class breakAndRepair : MonoBehaviour
             {
                 Debug.Log("NotBroken");
                 
+                
             }
             else
             {
@@ -85,6 +136,7 @@ public class breakAndRepair : MonoBehaviour
         {
             gameControllerScript.Broken();
             sentPing = true;
+           
         }
         if (Fixed && !sentFixPing )
         {

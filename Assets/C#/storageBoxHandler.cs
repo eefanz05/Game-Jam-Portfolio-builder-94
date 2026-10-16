@@ -1,5 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class storageBoxHandler : MonoBehaviour
 {
@@ -7,6 +9,10 @@ public class storageBoxHandler : MonoBehaviour
     [SerializeField] bool Bolts;
     [SerializeField] bool Gears;
     gameController GameController;
+    [SerializeField] float timeToSearch;
+    [SerializeField] float timeSearched;
+    [SerializeField] Slider searchBar;
+    [SerializeField] TMP_Text BoxType;
     bool inRange;
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -27,30 +33,64 @@ public class storageBoxHandler : MonoBehaviour
 
     private void Update()
     {
+        if (Bolts)
+        {
+            BoxType.text ="B";
+        }
+        if (Gears)
+        {
+            BoxType.text = "G";
+        }
+        if (Nuts)
+        {
+            BoxType.text = "N";
+        }
+
+        searchBar.maxValue = timeToSearch;
+        searchBar.value = timeSearched;
+        if (inRange && timeSearched < timeToSearch && Input.GetKey(KeyCode.F))
+        {
+            timeSearched += Time.deltaTime;
+        }
         if(GameController == null) 
         { 
         
             GameController = GameObject.FindGameObjectWithTag("GameController").GetComponent<gameController>();
         
         }
-        if (inRange && Input.GetKeyDown(KeyCode.F) && Nuts) 
+        if (inRange && timeSearched>= timeToSearch && Nuts) 
         {
             GameController.giveNut();
-            
-        
+            timeSearched = 0;
+
         }
-        if (inRange && Input.GetKeyDown(KeyCode.F) && Bolts)
+        if (inRange && timeSearched >= timeToSearch && Bolts)
         {
             GameController.giveBolt();
+            timeSearched = 0;
 
 
         }
-        if (inRange && Input.GetKeyDown(KeyCode.F) && Gears)
+        if (inRange && timeSearched >= timeToSearch && Gears)
         {
             GameController.giveGear();
-
+            timeSearched = 0;
 
         }
+        if (!inRange)
+        {
+            timeSearched = 0;
+            searchBar.gameObject.SetActive(false);
+        }
+        if (inRange)
+        {
+            searchBar.gameObject.SetActive(true);
+        }
+        if (inRange &&  Input.GetKeyUp(KeyCode.F))
+        {
+            timeSearched = 0;
+        }
+
     }
 
 }
