@@ -12,7 +12,10 @@ public class storageBoxHandler : MonoBehaviour
     [SerializeField] float timeToSearch;
     [SerializeField] float timeSearched;
     [SerializeField] Slider searchBar;
-    [SerializeField] TMP_Text BoxType;
+   
+    [SerializeField] Sprite[] WhatsInsideSprites;
+    Sprite newSprite;
+    [SerializeField] GameObject whatsinside;
     bool inRange;
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -33,17 +36,21 @@ public class storageBoxHandler : MonoBehaviour
 
     private void Update()
     {
+        whatsinside.GetComponent<SpriteRenderer>().sprite = newSprite;
         if (Bolts)
         {
-            BoxType.text ="B";
+            newSprite = WhatsInsideSprites[0];
+            
         }
         if (Gears)
         {
-            BoxType.text = "G";
+            newSprite = WhatsInsideSprites[1];
+            
         }
         if (Nuts)
         {
-            BoxType.text = "N";
+            newSprite = WhatsInsideSprites[2];
+           
         }
 
         searchBar.maxValue = timeToSearch;

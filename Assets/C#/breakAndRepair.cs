@@ -14,9 +14,9 @@ public class breakAndRepair : MonoBehaviour
     int gearsMax = 2;
     int boltsMax = 2;
     int nutsMax = 2;
-    int reqGears;
-    int reqBolts;
-    int reqNuts;
+   [SerializeField] int reqGears;
+    [SerializeField] int reqBolts;
+    [SerializeField] int reqNuts;
     int gears;
     int bolts;
     int nuts;

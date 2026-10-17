@@ -4,7 +4,7 @@ using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class shipController : MonoBehaviour
 {
-   [SerializeField] private float shipSpeed;
+    public float shipSpeed;
    [SerializeField] private float blackHolePullForce;
     [SerializeField] private GameObject blackhole;
     
