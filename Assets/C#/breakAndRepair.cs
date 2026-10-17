@@ -7,6 +7,7 @@ public class breakAndRepair : MonoBehaviour
    [SerializeField] private bool Fixed = false;
     [SerializeField] private Sprite[] fixableSprites;
     Sprite newSprite;
+   [SerializeField] xpHandler xpHandler;
     [SerializeField] private TMP_Text repReqTXT;
     int gearsMin = 0;
     int boltsMin = 0;
@@ -46,7 +47,12 @@ public class breakAndRepair : MonoBehaviour
         }
     }
     private void Update()
+        
     {
+        if(xpHandler == null)
+        {
+            xpHandler = GameObject.FindGameObjectWithTag("XpHandler").GetComponent<xpHandler>();
+        }
         if (reqBolts > 0 && reqNuts > 0 && reqGears > 0)
         {
             repReqTXT.text = (" Bolts: " + reqBolts + " Nuts: " + reqNuts + " Gears: " + reqGears);
@@ -93,9 +99,10 @@ public class breakAndRepair : MonoBehaviour
         }
         if (Fixed)
         {
+            
             repReqTXT.gameObject.SetActive(false);
         }
-        nuts = gameControllerScript.bolts;
+        nuts = gameControllerScript.nuts;
         bolts = gameControllerScript.bolts;
         gears = gameControllerScript.gears;
         gameObject.GetComponent<SpriteRenderer>().sprite = newSprite;
@@ -113,7 +120,7 @@ public class breakAndRepair : MonoBehaviour
         {
             gameControllerScript = GameObject.FindGameObjectWithTag("GameController").GetComponent<gameController>();
         }
-        if (inRange && Input.GetKeyDown(KeyCode.F)&& nuts>=reqNuts && bolts>=reqBolts && gears>=reqGears)
+        if (inRange && Input.GetKeyDown(KeyCode.F) && nuts>=reqNuts && bolts>=reqBolts && gears>=reqGears)
         {
 
             if (Fixed)
@@ -129,7 +136,9 @@ public class breakAndRepair : MonoBehaviour
                 gameControllerScript.removeNut(reqNuts);
                 Fixed = true;
                 Debug.Log("YouFixedTheObject");
-                sentPing = false; 
+                sentPing = false;
+                xpHandler.SmallXpGain();
+
             }
         }
         if (!Fixed && !sentPing)

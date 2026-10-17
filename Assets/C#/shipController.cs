@@ -7,6 +7,7 @@ public class shipController : MonoBehaviour
     public float shipSpeed;
    [SerializeField] private float blackHolePullForce;
     [SerializeField] private GameObject blackhole;
+   
     
 
      private float vertical;

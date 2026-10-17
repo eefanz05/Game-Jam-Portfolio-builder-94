@@ -9,8 +9,8 @@ public class gameController : MonoBehaviour
 {
     public int brokenObjectCounter;
     public TMP_Text BreakCounter;
-   public shipController shipScript;
-   [SerializeField] TMP_Text gearsCounter;
+    public shipController shipScript;
+    [SerializeField] TMP_Text gearsCounter;
     [SerializeField] TMP_Text boltsCounter;
     [SerializeField] TMP_Text nutsCounter;
     [SerializeField] GameObject ship;
@@ -20,25 +20,25 @@ public class gameController : MonoBehaviour
     public int nuts;
     public int DistanceFromHole;
     [SerializeField] TMP_Text distanceCounter;
-
+    [SerializeField] skillTreeHandler skillTreeHandler;
 
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
 
     {
-        distanceCounter.text = DistanceFromHole.ToString()+"KM";
-       float distance = Vector2.Distance(blackHole.transform.position, ship.transform.position) ;
+        distanceCounter.text = DistanceFromHole.ToString() + "KM";
+        float distance = Vector2.Distance(blackHole.transform.position, ship.transform.position);
         DistanceFromHole = ((int)distance);
         nutsCounter.text = nuts.ToString();
         boltsCounter.text = bolts.ToString();
         gearsCounter.text = gears.ToString();
         BreakCounter.text = brokenObjectCounter.ToString();
-        if (brokenObjectCounter <= 0) 
+        if (brokenObjectCounter <= 0)
         {
             brokenObjectCounter = 0;
         }
@@ -46,7 +46,7 @@ public class gameController : MonoBehaviour
     public void Broken()
     {
         brokenObjectCounter++;
-       shipScript.ShipSlowsDown();
+        shipScript.ShipSlowsDown();
 
     }
     public void Fixed()
@@ -57,14 +57,26 @@ public class gameController : MonoBehaviour
     }
     public void giveGear()
     {
+        if (skillTreeHandler.SkillTree[0].Owned == true)
+        {
+            gears++;
+        }
         gears++;
     }
     public void giveNut()
     {
+        if (skillTreeHandler.SkillTree[0].Owned == true)
+        {
+            nuts++;
+        }
         nuts++;
     }
     public void giveBolt()
     {
+        if (skillTreeHandler.SkillTree[0].Owned == true)
+        {
+            bolts++;
+        }
         bolts++;
     }
     public void removeGear(int gearReq)
@@ -78,5 +90,17 @@ public class gameController : MonoBehaviour
     public void removeBolt(int boltReq)
     {
         bolts -= boltReq;
+    }
+    public void PausePlay()
+    {
+        
+            Time.timeScale = 0;
+        
+    }
+    public void StartPlay()
+    {
+
+        Time.timeScale = 1;
+
     }
 }
