@@ -1,13 +1,13 @@
 using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
+
 
 public class shipController : MonoBehaviour
 {
     public float shipSpeed;
    [SerializeField] private float blackHolePullForce;
     [SerializeField] private GameObject blackhole;
-   Transform blackHoleX;
+   
     
 
      private float vertical;
