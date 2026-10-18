@@ -7,7 +7,7 @@ public class shipController : MonoBehaviour
     public float shipSpeed;
    [SerializeField] private float blackHolePullForce;
     [SerializeField] private GameObject blackhole;
-   
+   Transform blackHoleX;
     
 
      private float vertical;
@@ -19,9 +19,11 @@ public class shipController : MonoBehaviour
 
     }
     private void FixedUpdate()
+
     {
+         
         transform.position = new Vector2(transform.position.x + (shipSpeed/3), transform.position.y);
-        transform.position = Vector2.MoveTowards(transform.position, blackhole.transform.position, blackHolePullForce/3);
+        transform.position = Vector2.MoveTowards(transform.position, new Vector2(blackhole.transform.position.x,0), blackHolePullForce/3);
     }
     public void ShipSpeedsUp()
     {

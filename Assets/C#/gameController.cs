@@ -19,6 +19,8 @@ public class gameController : MonoBehaviour
     public int bolts;
     public int nuts;
     public int DistanceFromHole;
+    public float TimeToSearchStorageBox;
+    int ammountGainedPerPickup = 1;
     [SerializeField] TMP_Text distanceCounter;
     [SerializeField] skillTreeHandler skillTreeHandler;
 
@@ -57,27 +59,18 @@ public class gameController : MonoBehaviour
     }
     public void giveGear()
     {
-        if (skillTreeHandler.SkillTree[0].Owned == true)
-        {
-            gears++;
-        }
-        gears++;
+        
+        gears+= ammountGainedPerPickup;
     }
     public void giveNut()
     {
-        if (skillTreeHandler.SkillTree[0].Owned == true)
-        {
-            nuts++;
-        }
-        nuts++;
+       
+        nuts += ammountGainedPerPickup;
     }
     public void giveBolt()
     {
-        if (skillTreeHandler.SkillTree[0].Owned == true)
-        {
-            bolts++;
-        }
-        bolts++;
+       
+        bolts += ammountGainedPerPickup;
     }
     public void removeGear(int gearReq)
     {
@@ -102,5 +95,13 @@ public class gameController : MonoBehaviour
 
         Time.timeScale = 1;
 
+    }
+    public void increaseGains()
+    {
+        ammountGainedPerPickup++;
+    }
+    public void reduceSearchTime()
+    {
+        TimeToSearchStorageBox--;
     }
 }

@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -5.38457, y: 4.911299, z: 0}
-  m_LocalScale: {x: 1.8927, y: 1.8927, z: 1.8927}
+  m_LocalScale: {x: 10.928363, y: 10.928363, z: 10.928363}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7851722039941380006}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  m_Sprite: {fileID: -1534172835348092510, guid: 42433b5f0a37b0042a3a95d964129e4e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,17 +128,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0.084683895}
+  m_Offset: {x: -0.026989058, y: 0.17915569}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.28866667}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.6315789, y: -0.1923077}
+    oldSize: {x: 0.19, y: 0.26}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.3509269, y: 2.1820617}
+  m_Size: {x: 0.20952606, y: 0.27610758}
   m_EdgeRadius: 0
 --- !u!114 &5973684153889397025
 MonoBehaviour:
@@ -155,9 +155,13 @@ MonoBehaviour:
   inRange: 0
   Fixed: 1
   fixableSprites:
-  - {fileID: 7482667652216324306, guid: b78f4ca267060964dbbc26bf60ea6391, type: 3}
-  - {fileID: 7482667652216324306, guid: 9f02529ae4c66da4e9c93e6968313d96, type: 3}
+  - {fileID: 6151768665758911207, guid: 1f915222d891ca740890c701c5683d46, type: 3}
+  - {fileID: -1534172835348092510, guid: 42433b5f0a37b0042a3a95d964129e4e, type: 3}
+  xpHandler: {fileID: 0}
   repReqTXT: {fileID: 7948559299421118638}
+  reqGears: 0
+  reqBolts: 0
+  reqNuts: 0
   gameControllerScript: {fileID: 0}
   timetoBreak: 5
 --- !u!1 &7978028863501028305
@@ -217,6 +221,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -289,14 +294,14 @@ RectTransform:
   m_GameObject: {fileID: 8964981053108690621}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.0436259, y: 0.0436259, z: 0.0436259}
+  m_LocalScale: {x: 0.014871701, y: 0.014871701, z: 0.014871701}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7851722039941380006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -519.8499, y: -283.87}
+  m_AnchoredPosition: {x: -519.9442, y: -284.20508}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1613135285501306617

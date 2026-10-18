@@ -49,5 +49,11 @@ public class xpHandler : MonoBehaviour
     {
         currentXp += 5;
     }
+    public void TakeSP(int cost) 
+    { 
+    
+        SkillPoints -= cost;
+    
+    }
 
 }

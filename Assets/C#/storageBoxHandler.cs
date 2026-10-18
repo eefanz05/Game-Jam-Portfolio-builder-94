@@ -8,14 +8,15 @@ public class storageBoxHandler : MonoBehaviour
     [SerializeField] bool Nuts;
     [SerializeField] bool Bolts;
     [SerializeField] bool Gears;
-    gameController GameController;
+    [SerializeField]gameController GameController;
     [SerializeField] float timeToSearch;
     [SerializeField] float timeSearched;
     [SerializeField] Slider searchBar;
-   
+    
     [SerializeField] Sprite[] WhatsInsideSprites;
     Sprite newSprite;
     [SerializeField] GameObject whatsinside;
+    
     bool inRange;
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -35,22 +36,24 @@ public class storageBoxHandler : MonoBehaviour
     }
 
     private void Update()
+        
     {
+        
         whatsinside.GetComponent<SpriteRenderer>().sprite = newSprite;
         if (Bolts)
         {
             newSprite = WhatsInsideSprites[0];
-            
+
         }
         if (Gears)
         {
             newSprite = WhatsInsideSprites[1];
-            
+
         }
         if (Nuts)
         {
             newSprite = WhatsInsideSprites[2];
-           
+
         }
 
         searchBar.maxValue = timeToSearch;
@@ -59,13 +62,13 @@ public class storageBoxHandler : MonoBehaviour
         {
             timeSearched += Time.deltaTime;
         }
-        if(GameController == null) 
-        { 
-        
+        if (GameController == null)
+        {
+
             GameController = GameObject.FindGameObjectWithTag("GameController").GetComponent<gameController>();
-        
+
         }
-        if (inRange && timeSearched>= timeToSearch && Nuts) 
+        if (inRange && timeSearched >= timeToSearch && Nuts)
         {
             GameController.giveNut();
             timeSearched = 0;
@@ -93,11 +96,13 @@ public class storageBoxHandler : MonoBehaviour
         {
             searchBar.gameObject.SetActive(true);
         }
-        if (inRange &&  Input.GetKeyUp(KeyCode.F))
+        if (inRange && Input.GetKeyUp(KeyCode.F))
         {
             timeSearched = 0;
         }
+        timeToSearch = GameController.TimeToSearchStorageBox;
 
     }
+    
 
 }

@@ -185,7 +185,7 @@ MonoBehaviour:
   Nuts: 1
   Bolts: 0
   Gears: 0
-  timeToSearch: 0
+  timeToSearch: 3
   timeSearched: 0
   searchBar: {fileID: 5135232518273862588}
   WhatsInsideSprites:
