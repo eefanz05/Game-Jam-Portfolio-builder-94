@@ -1,13 +1,15 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 public class breakAndRepair : MonoBehaviour
 {
-   [SerializeField] private bool inRange = false;
-   [SerializeField] private bool Fixed = false;
+    
+    [SerializeField] private bool inRange = false;
+    [SerializeField] private bool Fixed = false;
     [SerializeField] private Sprite[] fixableSprites;
     Sprite newSprite;
-   [SerializeField] xpHandler xpHandler;
+    [SerializeField] xpHandler xpHandler;
     [SerializeField] private TMP_Text repReqTXT;
     int gearsMin = 0;
     int boltsMin = 0;
@@ -15,7 +17,7 @@ public class breakAndRepair : MonoBehaviour
     int gearsMax = 2;
     int boltsMax = 2;
     int nutsMax = 2;
-   [SerializeField] int reqGears;
+    [SerializeField] int reqGears;
     [SerializeField] int reqBolts;
     [SerializeField] int reqNuts;
     int gears;
@@ -23,8 +25,9 @@ public class breakAndRepair : MonoBehaviour
     int nuts;
    [SerializeField] private gameController gameControllerScript;
     private GameObject Gamecontroller;
-
-
+   [SerializeField] float TimeToRepair;
+   [SerializeField] float TimeRepairing;
+    [SerializeField] Slider RepairBar;
     float timeToBreakMax =50;
     float timeToBreakMin = 10;
     [SerializeField] private float timetoBreak;
@@ -49,6 +52,8 @@ public class breakAndRepair : MonoBehaviour
     private void Update()
         
     {
+        RepairBar.maxValue = TimeToRepair;
+        RepairBar.value = TimeRepairing;
         if(xpHandler == null)
         {
             xpHandler = GameObject.FindGameObjectWithTag("XpHandler").GetComponent<xpHandler>();
@@ -92,7 +97,7 @@ public class breakAndRepair : MonoBehaviour
               
             
            repReqTXT.gameObject.SetActive(true);
-               
+           RepairBar.gameObject.SetActive(true);
 
 
 
@@ -101,6 +106,7 @@ public class breakAndRepair : MonoBehaviour
         {
             
             repReqTXT.gameObject.SetActive(false);
+            RepairBar.gameObject.SetActive(false);
         }
         nuts = gameControllerScript.nuts;
         bolts = gameControllerScript.bolts;
@@ -120,9 +126,9 @@ public class breakAndRepair : MonoBehaviour
         {
             gameControllerScript = GameObject.FindGameObjectWithTag("GameController").GetComponent<gameController>();
         }
-        if (inRange && Input.GetKeyDown(KeyCode.F) && nuts>=reqNuts && bolts>=reqBolts && gears>=reqGears)
+        if (inRange && Input.GetKey(KeyCode.F) && nuts>=reqNuts && bolts>=reqBolts && gears>=reqGears)
         {
-
+            TimeRepairing += Time.deltaTime;
             if (Fixed)
             {
                 Debug.Log("NotBroken");
@@ -131,14 +137,19 @@ public class breakAndRepair : MonoBehaviour
             }
             else
             {
-                gameControllerScript.removeBolt(reqBolts);
-                gameControllerScript.removeGear(reqGears);
-                gameControllerScript.removeNut(reqNuts);
-                Fixed = true;
-                Debug.Log("YouFixedTheObject");
-                sentPing = false;
-                xpHandler.SmallXpGain();
+                if (TimeRepairing >= TimeToRepair)
+                {
+                    TimeRepairing = 0;
+                    gameControllerScript.removeBolt(reqBolts);
+                    gameControllerScript.removeGear(reqGears);
+                    gameControllerScript.removeNut(reqNuts);
+                    Fixed = true;
+                    Debug.Log("YouFixedTheObject");
+                    sentPing = false;
+                    xpHandler.SmallXpGain();
+                    gameControllerScript.SmallPayPacket();
 
+                }
             }
         }
         if (!Fixed && !sentPing)
@@ -156,7 +167,10 @@ public class breakAndRepair : MonoBehaviour
             gameControllerScript.Fixed();
             Invoke("objectWillBreak", timetoBreak);
         }
-        
+        if (!inRange)
+        {
+            TimeRepairing = 0;
+        }
     }
     public void objectWillBreak()
     {

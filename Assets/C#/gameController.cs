@@ -15,6 +15,7 @@ public class gameController : MonoBehaviour
     [SerializeField] TMP_Text nutsCounter;
     [SerializeField] GameObject ship;
     [SerializeField] GameObject blackHole;
+    public int payForRepair = 5;
     public int gears;
     public int bolts;
     public int nuts;
@@ -23,6 +24,7 @@ public class gameController : MonoBehaviour
     int ammountGainedPerPickup = 1;
     [SerializeField] TMP_Text distanceCounter;
     [SerializeField] skillTreeHandler skillTreeHandler;
+    [SerializeField] CreditHandler creditHandler;
 
     void Start()
     {
@@ -103,5 +105,9 @@ public class gameController : MonoBehaviour
     public void reduceSearchTime()
     {
         TimeToSearchStorageBox--;
+    }
+    public void SmallPayPacket()
+    {
+        creditHandler.GiveCreds(payForRepair);
     }
 }
