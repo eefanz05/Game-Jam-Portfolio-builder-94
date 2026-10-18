@@ -14,9 +14,11 @@ using System.Collections.Generic;
 
 public class skillTreeHandler : MonoBehaviour
 {
+    [SerializeField] GameObject FleetFootButton;
     [SerializeField] GameObject EpitaphButton;
     [SerializeField] GameObject StickyFingersButton;
     [SerializeField] gameController gameController;
+    [SerializeField] playerController playerController;
     [SerializeField]xpHandler xpHandler;
     int currentSP;
     int SpCost;
@@ -68,6 +70,10 @@ public class skillTreeHandler : MonoBehaviour
             case "Epitaph":
                 gameController.reduceSearchTime();
                 EpitaphButton.SetActive(false);
+                break;
+            case "Fleet Foot":
+                playerController.fleetFoot();
+                FleetFootButton.SetActive(false);
                 break;
             
         
